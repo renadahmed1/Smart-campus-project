@@ -1,0 +1,112 @@
+<div class="register-container">
+    <div class="register-card">
+        <div class="register-header">
+        <img
+            src="assets/images/logo2.png"
+            alt="Smart Campus Logo"
+            class="campus-logo">
+        <p class="subtitle">
+            Create your account to get started.
+        </p>
+        </div>
+        <p class="error-message" *ngIf="errorMessage">
+            {{ errorMessage }}
+        </p>
+        <p class="success-message" *ngIf="successMessage">
+            {{ successMessage }}
+        </p>
+        <form #registerForm="ngForm" (ngSubmit)="onRegister(registerForm)">
+            <div class="form-group">
+                <label for="fullName">Full Name</label>
+                <input
+                type="text"
+                id="fullName"
+                name="fullName"
+                [(ngModel)]="fullName"
+                placeholder="Enter your full name"
+                required>
+            </div>
+            <div class="form-group">
+                <label for="studentId">Student ID</label>
+                <input
+                type="text"
+                id="studentId"
+                name="studentId"
+                [(ngModel)]="studentId"
+                placeholder="Enter your student ID"
+                required>
+            </div>
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input
+                type="email"
+                id="email"
+                name="email"
+                [(ngModel)]="email"
+                placeholder="Enter your email"
+                required>
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <div class="password-wrapper">
+                <input
+                    [type]="showPassword ? 'text' : 'password'"
+                    id="password"
+                    name="password"
+                    [(ngModel)]="password"
+                    placeholder="Enter your password"
+                    required>
+                <button
+                    type="button"
+                    class="eye-button"
+                    (click)="showPassword = !showPassword">
+                    <svg *ngIf="!showPassword" viewBox="0 0 24 24">
+                    <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/>
+                    <circle cx="12" cy="12" r="3"/>
+                    </svg>
+                    <svg *ngIf="showPassword" viewBox="0 0 24 24">
+                    <path d="M3 3l18 18"/>
+                    <path d="M9.9 5.2A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7"/>
+                    <path d="M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7"/>
+                    </svg>
+                </button>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="confirmPassword">Confirm Password</label>
+                <div class="password-wrapper">
+                <input
+                    [type]="showConfirmPassword ? 'text' : 'password'"
+                    id="confirmPassword"
+                    name="confirmPassword"
+                    [(ngModel)]="confirmPassword"
+                    placeholder="Confirm your password"
+                    required>
+                <button
+                    type="button"
+                    class="eye-button"
+                    (click)="showConfirmPassword = !showConfirmPassword">
+                    <svg *ngIf="!showConfirmPassword" viewBox="0 0 24 24">
+                    <path d="M2 12s3.6-7 10-7 10 7 10 7S18.4 19 12 19 2 12 2 12Z"/>
+                    <circle cx="12" cy="12" r="3"/>
+                    </svg>
+                    <svg *ngIf="showConfirmPassword" viewBox="0 0 24 24">
+                    <path d="M3 3l18 18"/>
+                    <path d="M9.9 5.2A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7"/>
+                    <path d="M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7c1.2 0 2.3-.2 3.3-.6"/>
+                    </svg>
+                </button>
+                </div>
+            </div>
+            <button
+                type="submit"
+                class="register-button">
+                <span>Create Account</span>
+            </button>
+        </form>
+        <p class="login-link">
+            Already have an account?
+            <a routerLink="/login">Login</a>
+        </p>
+    </div>
+</div>

@@ -1,0 +1,157 @@
+<div class="bookings-container">
+    <div class="page-header">
+        <div>
+            <h1>My Bookings</h1>
+            <p>View and manage your facility bookings.</p>
+        </div>
+        <div class="header-actions">
+            <button class="new-booking-button" (click)="toggleBookingForm()">
+                {{ showBookingForm ? 'Close Form' : '+ New Booking' }}
+            </button>
+            <a routerLink="/student/dashboard" class="back-button">
+                ← Dashboard
+            </a>
+        </div>
+    </div>
+    <div class="loading-message" *ngIf="isLoading">
+        <p>Loading your bookings...</p>
+    </div>
+    <div class="error-message" *ngIf="errorMessage">
+        {{ errorMessage }}
+    </div>
+    <div class="action-message" *ngIf="actionMessage">
+        {{ actionMessage }}
+    </div>
+    <div class="booking-form" *ngIf="showBookingForm">
+        <h2>Create New Booking</h2>
+        <form (ngSubmit)="createBooking()" #bookingForm="ngForm">
+            <div class="form-group">
+                <div class="form-group">
+                <label for="facility">Select Facility</label>
+                <select
+                    id="facility"
+                    name="facilityId"
+                    [(ngModel)]="newBooking.facilityId"
+                    required>
+                    <option [ngValue]="null">Choose a facility</option>
+                    <option *ngFor="let facility of facilities" [ngValue]="facility.id">
+                        {{ facility.name }} ({{ facility.type }})
+                    </option>
+                </select>
+            </div>
+            </div>
+            <div class="form-group">
+                <label for="bookingDate">Booking Date</label>
+                <input
+                type="date"
+                id="bookingDate"
+                name="bookingDate"
+                [(ngModel)]="newBooking.bookingDate"
+                required>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="startTime">Start Time</label>
+                    <input
+                    type="time"
+                    id="startTime"
+                    name="startTime"
+                    [(ngModel)]="newBooking.startTime"
+                    required>
+                </div>
+                <div class="form-group">
+                    <label for="endTime">End Time</label>
+                    <input
+                    type="time"
+                    id="endTime"
+                    name="endTime"
+                    [(ngModel)]="newBooking.endTime"
+                    required>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="purpose">Purpose</label>
+                <textarea
+                id="purpose"
+                name="purpose"
+                [(ngModel)]="newBooking.purpose"
+                placeholder="Enter the purpose of your booking"
+                required>
+                </textarea>
+            </div>
+            <button
+            type="submit"
+            class="submit-booking-button"
+            [disabled]="bookingForm.invalid">
+            Submit Booking
+            </button>
+        </form>
+    </div>
+    <div class="empty-state"
+        *ngIf="!isLoading && !errorMessage && bookings.length === 0">
+        <div class="empty-icon">📅</div>
+        <h2>No Bookings Yet</h2>
+        <p>You haven't made any facility bookings yet.</p>
+    </div>
+    <div class="bookings-list"
+        *ngIf="!isLoading && !errorMessage && bookings.length > 0">
+        <div class="booking-card" *ngFor="let booking of bookings">
+        <!-- Card Header -->
+        <div class="booking-header">
+            <div>
+                <span class="booking-label">Booking #{{ booking.id }}</span>
+                <h2>{{ booking.facilityName }}</h2>
+                <span class="facility-type">{{ booking.facilityType }}</span>
+            </div>
+            <span class="booking-status" [ngClass]="booking.status.toLowerCase()">
+                {{ booking.status }}
+            </span>
+        </div>
+        <div class="booking-details">
+            <div class="detail-item">
+                <span class="detail-icon">📅</span>
+                <div>
+                    <small>Booking Date</small>
+                    <p>{{ booking.bookingDate | date:'mediumDate' }}</p>
+                </div>
+            </div>
+            <div class="detail-item">
+                <span class="detail-icon">🕒</span>
+                <div>
+                    <small>Time</small>
+                    <p>
+                    {{ booking.startTime | slice:0:5 }}
+                    -
+                    {{ booking.endTime | slice:0:5 }}
+                    </p>
+                </div>
+            </div>
+            <div class="detail-item">
+                <span class="detail-icon">👤</span>
+                <div>
+                    <small>Student</small>
+                    <p>{{ booking.studentName }}</p>
+                </div>
+            </div>
+        </div>
+        <div class="booking-purpose">
+            <small>Purpose</small>
+            <p>{{ booking.purpose }}</p>
+        </div>
+        <div class="booking-review" *ngIf="booking.reviewedByName">
+            <small>Reviewed By:</small>
+            <span>{{ booking.reviewedByName }}</span>
+        </div>
+        <div class="booking-actions" *ngIf="booking.status === 'PENDING' || booking.status === 'APPROVED'">
+            <button
+            class="cancel-button"
+            [disabled]="cancellingBookingId === booking.id"
+            (click)="cancelBooking(booking)">
+            {{ cancellingBookingId === booking.id
+                ? 'Cancelling...'
+                : 'Cancel Booking' }}
+            </button>
+        </div>
+        </div>
+    </div>
+</div>

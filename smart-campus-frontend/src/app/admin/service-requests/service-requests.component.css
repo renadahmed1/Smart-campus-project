@@ -1,0 +1,211 @@
+.admin-requests-container {
+    min-height: 100vh;
+    padding: 35px;
+    background-color: #f4f6fb;
+    font-family: Arial, sans-serif;
+    box-sizing: border-box;
+}
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+.page-header h1 {
+    margin: 0 0 8px;
+    color: #172554;
+    font-size: 28px;
+}
+.page-header p {
+    margin: 0;
+    color: #64748b;
+    font-size: 14px;
+}
+.back-button {
+    padding: 10px 18px;
+    border-radius: 8px;
+    background-color: #e2e8f0;
+    color: #1e293b;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+    transition: 0.2s;
+}
+.back-button:hover {
+    background-color: #e2e8f0;
+}
+.requests-card {
+    padding: 28px;
+    background-color: #ffffff;
+    border-radius: 14px;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+}
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+.section-header h2 {
+    margin: 0 0 8px;
+    color: #1e293b;
+    font-size: 20px;
+    font-weight: 700;
+}
+.section-header p {
+    margin: 0;
+    color: #64748b;
+    font-size: 14px;
+}
+.success-message,.error-message {
+    padding: 13px 16px;
+    margin-bottom: 18px;
+    border-radius: 8px;
+    font-size: 14px;
+}
+.success-message {
+    background-color: #dcfce7;
+    color: #166534;
+}
+.error-message {
+    background-color: #fee2e2;
+    color: #991b1b;
+}
+.loading-message,.empty-message {
+    padding: 30px;
+    text-align: center;
+    color: #64748b;
+    font-size: 14px;
+}
+/* Table */
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 850px;
+}
+thead {
+    background-color: #f8fafc;
+}
+th {
+    padding: 16px 14px;
+    color: #475569;
+    text-align: left;
+    font-size: 13px;
+    font-weight: 700;
+    border-bottom: 1px solid #e2e8f0;
+    white-space: nowrap;
+}
+td {
+    padding: 17px 14px;
+    color: #334155;
+    font-size: 13px;
+    border-bottom: 1px solid #f1f5f9;
+    vertical-align: middle;
+}
+tbody tr:hover {
+    background-color: #f8fafc;
+}
+td strong {
+    display: block;
+    color: #1e293b;
+    font-size: 13px;
+    margin-bottom: 5px;
+}
+td small {
+    display: block;
+    color: #94a3b8;
+    font-size: 11px;
+}
+.description-cell {
+    max-width: 280px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+/* Status Badges */
+.status-badge {
+    display: inline-block;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+.status-badge.pending {
+    background-color: #fef3c7;
+    color: #92400e;
+}
+.status-badge.in-review {
+    background-color: #dbeafe;
+    color: #1d4ed8;
+}
+.status-badge.approved {
+    background-color: #dcfce7;
+    color: #166534;
+}
+.status-badge.rejected {
+    background-color: #fee2e2;
+    color: #991b1b;
+}
+.status-badge.cancelled {
+    background-color: #e2e8f0;
+    color: #475569;
+}
+.status-badge.completed {
+    background-color: #ede9fe;
+    color: #6d28d9;
+}
+/* Action Buttons */
+.action-buttons {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.approve-button,.reject-button {
+    padding: 8px 12px;
+    border: none;
+    border-radius: 6px;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+.approve-button {
+    background-color: #16a34a;
+}
+.approve-button:hover {
+    background-color: #15803d;
+}
+.reject-button {
+    background-color: #dc2626;
+}
+.reject-button:hover {
+    background-color: #b91c1c;
+}
+.approve-button:disabled,.reject-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+.no-action {
+    color: #94a3b8;
+    font-size: 12px;
+}
+/* Responsive */
+@media (max-width: 768px) {
+    .admin-requests-container {
+        padding: 20px 12px;
+    }
+    .page-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 18px;
+    }
+    .requests-card {
+        padding: 18px;
+    }
+}

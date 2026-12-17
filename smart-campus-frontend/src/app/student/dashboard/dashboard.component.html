@@ -1,0 +1,158 @@
+<div class="dashboard-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <svg class="brand-icon" viewBox="0 0 64 64">
+                <path d="M4 22L32 7L60 22L32 37L4 22Z" fill="currentColor"/>
+                <path d="M16 30V43C25 52 39 52 48 43V30L32 39L16 30Z" fill="currentColor"/>
+                <path d="M60 23V39" stroke="currentColor" stroke-width="3"/>
+            </svg>
+            <h1>Smart Campus</h1>
+        </div>
+        <nav class="sidebar-nav">
+            <a routerLink="/student/dashboard" routerLinkActive="active"
+                [routerLinkActiveOptions]="{ exact: true }" class="nav-link">
+                <svg viewBox="0 0 24 24">
+                    <path d="M3 10.5L12 3L21 10.5V21H14V14H10V21H3V10.5Z"/>
+                </svg>
+                <span>Dashboard</span>
+            </a>
+            <a routerLink="/student/bookings" routerLinkActive="active" class="nav-link">
+                <svg viewBox="0 0 24 24">
+                    <rect x="3" y="5" width="18" height="16" rx="2"/>
+                    <path d="M16 3V7M8 3V7M3 10H21M8 14H8.01M12 14H12.01M16 14H16.01M8 17H8.01"/>
+                </svg>
+                <span>My Bookings</span>
+            </a>
+            <a routerLink="/student/service-requests" routerLinkActive="active" class="nav-link">
+                <svg viewBox="0 0 24 24">
+                    <path d="M6 3H15L20 8V21H6V3Z"/>
+                    <path d="M15 3V8H20M9 12H16M9 16H16"/>
+                </svg>
+                <span>Service Requests</span>
+            </a>
+            <div class="sidebar-divider"></div>
+            <button class="nav-link logout-link" (click)="logout()">
+                <svg viewBox="0 0 24 24">
+                    <path d="M10 17L15 12L10 7M15 12H3"/>
+                    <path d="M12 3H19A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H12"/>
+                </svg>
+                <span>Logout</span>
+            </button>
+        </nav>
+        <img src="assets/images/sidebar-campus.png"
+            alt="University illustration"
+            class="sidebar-campus">
+    </aside>
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Top Header -->
+        <header class="top-header">
+        <div class="header-spacer"></div>
+        <div class="profile">
+            <img src="assets/images/student-avatar.png" alt="Student" class="profile-avatar">
+            <div class="profile-info">
+            <h3>{{ userName }}</h3>
+            <span>Student</span>
+            </div>
+        </div>
+        </header>
+        <!-- Dashboard Content -->
+        <section class="dashboard-content">
+        <!-- Welcome Banner -->
+        <div class="welcome-banner">
+            <div class="welcome-text">
+                <h2>Welcome back, {{ userName }}! <span>👋</span></h2>
+                <p>Here's what's happening at Smart Campus today.</p>
+            </div>
+            <img src="assets/images/campus-banner.png"
+                alt="Smart Campus University"
+                class="banner-campus">
+        </div>
+        <!-- Statistics Cards -->
+        <div class="stats-grid">
+            <div class="stat-card bookings-card">
+                <div class="stat-icon">
+                    <svg viewBox="0 0 24 24">
+                        <rect x="3" y="5" width="18" height="16" rx="2"/>
+                        <path d="M16 3V7M8 3V7M3 10H21M8 14H8.01M12 14H12.01M16 14H16.01"/>
+                    </svg>
+                </div>
+                <div class="stat-info">
+                    <h3>{{ bookingsCount }}</h3>
+                    <p>My Bookings</p>
+                </div>
+                <span class="stat-arrow">›</span>
+            </div>
+            <div class="stat-card requests-card">
+                <div class="stat-icon">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M6 3H15L20 8V21H6V3Z"/>
+                        <path d="M15 3V8H20M9 12H16M9 16H16"/>
+                    </svg>
+                </div>
+                <div class="stat-info">
+                    <h3>{{ requestsCount }}</h3>
+                    <p>Service Requests</p>
+                </div>
+                <span class="stat-arrow">›</span>
+            </div>
+            <div class="stat-card facilities-card">
+                <div class="stat-icon">
+                    <svg viewBox="0 0 24 24">
+                    <path d="M3 21H21M5 21V7L12 3L19 7V21M9 21V16H15V21M9 9H9.01M15 9H15.01M9 12H9.01M15 12H15.01"/>
+                    </svg>
+                </div>
+                <div class="stat-info">
+                    <h3>{{ facilitiesCount }}</h3>
+                    <p>Available Facilities</p>
+                </div>
+                <span class="stat-arrow">›</span>
+            </div>
+        </div>
+        <!-- Quick Actions -->
+        <section class="quick-actions section-card">
+            <h2>
+                <span class="quick-icon">⚡</span>
+                Quick Actions
+            </h2>
+            <div class="actions-grid">
+            <a routerLink="/student/bookings" class="action-button book-action">
+                <svg viewBox="0 0 24 24">
+                    <rect x="3" y="5" width="18" height="16" rx="2"/>
+                    <path d="M16 3V7M8 3V7M3 10H21M8 14H8.01M12 14H12.01M16 14H16.01"/>
+                </svg>
+                <span>Book a Facility</span>
+                <b>›</b>
+            </a>
+            <a routerLink="/student/service-requests" class="action-button request-action">
+                <svg viewBox="0 0 24 24">
+                    <path d="M6 3H15L20 8V21H6V3Z"/>
+                    <path d="M15 3V8H20M9 12H16M9 16H16"/>
+                </svg>
+                <span>Request a Service</span>
+                <b>›</b>
+            </a>
+            </div>
+        </section>
+        <!-- Recent Activity -->
+        <section class="recent-activity section-card">
+            <div class="activity-header">
+                <h2>
+                    <svg viewBox="0 0 24 24">
+                        <path d="M3 12A9 9 0 1 0 6 5"/>
+                        <path d="M3 3V9H9M12 7V12L16 14"/>
+                    </svg>
+                    Recent Activity
+                </h2>
+                <a routerLink="/student/bookings" class="view-all">
+                    View All <span>→</span>
+                </a>
+            </div>
+            <div class="activity-empty">
+                <p>No recent activity yet.</p>
+            </div>
+        </section>
+        </section>
+    </main>
+</div>

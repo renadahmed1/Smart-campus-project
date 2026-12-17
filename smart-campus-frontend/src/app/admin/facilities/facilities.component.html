@@ -1,0 +1,158 @@
+<div class="admin-facilities-container">
+    <!-- Page Header -->
+    <div class="page-header">
+        <div>
+        <h1>Facilities Management</h1>
+        <p>Manage university rooms and laboratories.</p>
+        </div>
+        <a routerLink="/admin/dashboard" class="back-button">
+        ← Dashboard
+        </a>
+    </div>
+    <!-- Success Message -->
+    <div class="success-message" *ngIf="successMessage">
+        {{ successMessage }}
+    </div>
+    <!-- Error Message -->
+    <div class="error-message" *ngIf="errorMessage">
+        {{ errorMessage }}
+    </div>
+    <!-- Facilities Card -->
+    <div class="facilities-card">
+        <div class="section-header">
+            <div>
+                <h2>All Facilities</h2>
+                <p>View, add, edit, and manage facilities.</p>
+            </div>
+            <button class="add-button" (click)="openAddForm()">
+                + Add Facility
+            </button>
+        </div>
+        <!-- Add / Edit Form -->
+        <div class="facility-form-card" *ngIf="showForm">
+            <h3>{{ isEditMode ? 'Edit Facility' : 'Add New Facility' }}</h3>
+            <form #facilityNgForm="ngForm" (ngSubmit)="saveFacility()">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Facility Name</label>
+                        <input
+                        type="text"
+                        name="name"
+                        [(ngModel)]="facilityForm.name"
+                        placeholder="Enter facility name"
+                        required
+                        maxlength="100">
+                    </div>
+                    <div class="form-group">
+                        <label>Facility Type</label>
+                        <select
+                        name="type"
+                        [(ngModel)]="facilityForm.type"
+                        required>
+
+                        <option value="ROOM">Room</option>
+                        <option value="LAB">Lab</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Location</label>
+                        <input
+                        type="text"
+                        name="location"
+                        [(ngModel)]="facilityForm.location"
+                        placeholder="Enter location"
+                        required
+                        maxlength="150">
+                    </div>
+                    <div class="form-group">
+                        <label>Capacity</label>
+                        <input
+                        type="number"
+                        name="capacity"
+                        [(ngModel)]="facilityForm.capacity"
+                        placeholder="Enter capacity"
+                        min="1"
+                        required>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button
+                        type="submit"
+                        class="save-button"
+                        [disabled]="facilityNgForm.invalid || isSaving">
+
+                        {{ isSaving ? 'Saving...' : (isEditMode ? 'Update Facility' : 'Add Facility') }}
+                    </button>
+                    <button
+                        type="button"
+                        class="cancel-button"
+                        (click)="closeForm()">
+                        Cancel
+                    </button>
+                </div>
+            </form>
+        </div>
+        <!-- Loading -->
+        <div class="loading-message" *ngIf="isLoading">
+            Loading facilities...
+        </div>
+        <!-- Empty State -->
+        <div class="empty-message" *ngIf="!isLoading && facilities.length === 0">
+            No facilities found. Add your first facility.
+        </div>
+        <!-- Facilities Table -->
+        <div class="table-container" *ngIf="!isLoading && facilities.length > 0">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Facility Name</th>
+                        <th>Type</th>
+                        <th>Location</th>
+                        <th>Capacity</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let facility of facilities">
+                        <td>
+                            <strong>{{ facility.name }}</strong>
+                        </td>
+                        <td>{{ facility.type }}</td>
+                        <td>{{ facility.location }}</td>
+                        <td>{{ facility.capacity }}</td>
+                        <td>
+                            <span
+                                class="status-badge"
+                                [class.active]="facility.isActive"
+                                [class.inactive]="!facility.isActive">
+
+                                {{ facility.isActive ? 'Active' : 'Inactive' }}
+                            </span>
+                        </td>
+                        <td>
+                            <div class="action-buttons">
+                                <button
+                                class="edit-button"
+                                (click)="openEditForm(facility)">
+                                Edit
+                                </button>
+                                <button
+                                class="deactivate-button"
+                                *ngIf="facility.isActive"
+                                (click)="deactivateFacility(facility.id)">
+                                Deactivate
+                                </button>
+                                <span
+                                class="no-action"
+                                *ngIf="!facility.isActive">
+                                Inactive
+                                </span>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,178 @@
+.register-container *,.register-container {
+    box-sizing: border-box;
+}
+.register-container {
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 20px;
+    background:
+        linear-gradient(rgba(10, 25, 50, 0.35),rgba(10, 25, 50, 0.35)),
+        url('/assets/images/background.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+.register-card {
+    width: 100%;
+    max-width: 580px;
+    min-width: 0;
+    padding: 30px 38px;
+    background: rgba(255, 255, 255, 0.96);
+    border-radius: 22px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.22);
+    padding-top: 12px;
+}
+.register-header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+.campus-logo {
+    width: 230px;
+    height: 140px;
+    margin: 0 auto;
+}
+.register-card h1 {
+    color: #17365f;
+    font-size: 34px;
+    margin-bottom: 10px;
+    text-align: center;
+}
+.subtitle {
+    color: #687386;
+    font-size: 15px;
+    text-align: center;
+}
+.form-group {
+    width: 100%;
+    margin-bottom: 19px;
+}
+.form-group label {
+    display: block;
+    margin-bottom: 9px;
+    font-size: 16px;
+    font-weight: bold;
+    color: #17365f;
+}
+.form-group input {
+    display: block;
+    width: 100%;
+    height: 52px;
+    padding: 0 16px;
+    border: 1px solid #d3dbe7;
+    border-radius: 10px;
+    background: white;
+    font-size: 15px;
+    color: #26364d;
+    outline: none;
+    transition: 0.2s;
+}
+.form-group input:focus {
+    border-color: #244d80;
+    box-shadow: 0 0 0 3px rgba(36, 77, 128, 0.12);
+}
+.password-wrapper {
+    position: relative;
+    width: 100%;
+}
+.password-wrapper input::-ms-reveal { 
+    display: none; 
+}
+.password-wrapper input {
+    padding-right: 50px;
+}
+.eye-button {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+}
+.eye-button svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: #64748b;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.register-button {
+    width: 100%;
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 25px;
+    background: #1c416f;
+    color: white;
+    border: none;
+    border-radius: 11px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.25s;
+}
+.register-button:hover {
+    background: #28578c;
+}
+.login-link {
+    text-align: center;
+    margin-top: 24px;
+    color: #687386;
+    font-size: 15px;
+}
+.login-link a {
+    color: #17365f;
+    text-decoration: none;
+    font-weight: bold;
+}
+.login-link a:hover {
+    text-decoration: underline;
+}
+@media (max-width: 600px) {
+    .register-container {
+        padding: 18px;
+    }
+    .register-card {
+        padding: 25px 22px;
+    }
+    .campus-logo {
+        width: 120px;
+        height: 75px;
+    }
+    .register-card h1 {
+        font-size: 28px;
+    }
+}
+.error-message {
+    color: #dc2626;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    text-align: center;
+    margin-bottom: 18px;
+}
+.success-message {
+    color: #15803d;
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    text-align: center;
+    margin-bottom: 18px;
+}
+::ng-deep body { margin: 0; }

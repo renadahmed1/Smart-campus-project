@@ -1,0 +1,89 @@
+<div class="admin-requests-container">
+    <div class="page-header">
+        <div>
+            <h1>Service Requests Management</h1>
+            <p>View and manage all student service requests.</p>
+        </div>
+        <a routerLink="/admin/dashboard" class="back-button">
+            ← Dashboard
+        </a>
+    </div>
+    <div class="requests-card">
+        <div class="section-header">
+            <div>
+                <h2>All Service Requests</h2>
+                <p>Review student requests and manage their status.</p>
+            </div>
+        </div>
+        <div class="success-message" *ngIf="successMessage">
+            {{ successMessage }}
+        </div>
+        <div class="error-message" *ngIf="errorMessage">
+            {{ errorMessage }}
+        </div>
+        <div class="loading-message" *ngIf="isLoading">
+            Loading service requests...
+        </div>
+        <div class="empty-message" *ngIf="!isLoading && serviceRequests.length === 0">
+            No service requests found.
+        </div>
+        <div class="table-container" *ngIf="!isLoading && serviceRequests.length > 0">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Student</th>
+                        <th>Service Type</th>
+                        <th>Description</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let request of serviceRequests">
+                        <td>
+                            <strong>{{ request.studentName }}</strong>
+                            <small>{{ request.studentId }}</small>
+                        </td>
+                        <td>{{ request.serviceTypeName }}</td>
+                        <td class="description-cell">
+                            {{ request.description }}
+                        </td>
+                        <td>{{ request.createdAt | date:'mediumDate' }}</td>
+                        <td>
+                            <span
+                                class="status-badge"
+                                [class.pending]="request.status === 'PENDING'"
+                                [class.in-review]="request.status === 'IN_REVIEW'"
+                                [class.approved]="request.status === 'APPROVED'"
+                                [class.rejected]="request.status === 'REJECTED'"
+                                [class.cancelled]="request.status === 'CANCELLED'"
+                                [class.completed]="request.status === 'COMPLETED'">
+                                {{ request.status }}
+                            </span>
+                        </td>
+                        <td>
+                            <div class="action-buttons" *ngIf="request.status === 'PENDING'">
+                                <button
+                                    class="approve-button"
+                                    (click)="approveRequest(request.id)"
+                                    [disabled]="processingRequestId === request.id">
+                                    Approve
+                                </button>
+                                <button
+                                    class="reject-button"
+                                    (click)="rejectRequest(request.id)"
+                                    [disabled]="processingRequestId === request.id">
+                                    Reject
+                                </button>
+                            </div>
+                            <span class="no-action" *ngIf="request.status !== 'PENDING'">
+                                No actions
+                            </span>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

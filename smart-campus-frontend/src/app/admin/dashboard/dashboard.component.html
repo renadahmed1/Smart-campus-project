@@ -1,0 +1,130 @@
+<div class="admin-dashboard">
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+        <div class="brand-icon">SC</div>
+        <div>
+            <h2>Smart Campus</h2>
+            <span>Administration</span>
+        </div>
+        </div>
+        <nav class="sidebar-nav">
+        <a routerLink="/admin/dashboard" routerLinkActive="active">
+            <span>▦</span> Dashboard
+        </a>
+        <a routerLink="/admin/bookings" routerLinkActive="active">
+            <span>▣</span> Bookings
+        </a>
+        <a routerLink="/admin/service-requests" routerLinkActive="active">
+            <span>☷</span> Service Requests
+        </a>
+        <a routerLink="/admin/facilities" routerLinkActive="active">
+            <span>▤</span> Facilities
+        </a>
+        </nav>
+        <div class="sidebar-footer">
+        <div class="admin-avatar">A</div>
+        <div>
+            <strong>Administrator</strong>
+            <span>System Admin</span>
+        </div>
+        </div>
+    </aside>
+    <main class="dashboard-content">
+        <header class="top-header">
+            <div>
+                <h1>Dashboard</h1>
+                <p>Welcome back! Here's what's happening on your campus.</p>
+            </div>
+            <div class="admin-profile">
+                <div class="profile-avatar">A</div>
+                <div>
+                <strong>Admin</strong>
+                <span>Administrator</span>
+                </div>
+            </div>
+        </header>
+        <section class="welcome-banner">
+            <div class="welcome-text">
+                <span>SMART CAMPUS MANAGEMENT</span>
+                <h2>Manage Your Campus<br>More Efficiently</h2>
+                <p>Monitor bookings, student services, and campus facilities all in one place.</p>
+            </div>
+            <div class="banner-decoration">SC</div>
+        </section>
+        <section class="stats-grid">
+            <div class="stat-card bookings-stat">
+                <div class="stat-icon">▣</div>
+                <div>
+                <p>Total Bookings</p>
+                <h2>{{ totalBookings }}</h2>
+                <span>All facility bookings</span>
+                </div>
+            </div>
+            <div class="stat-card pending-stat">
+                <div class="stat-icon">◷</div>
+                <div>
+                <p>Pending Bookings</p>
+                <h2>{{ pendingBookings }}</h2>
+                <span>Awaiting approval</span>
+                </div>
+            </div>
+            <div class="stat-card requests-stat">
+                <div class="stat-icon">☷</div>
+                <div>
+                <p>Service Requests</p>
+                <h2>{{ totalServiceRequests }}</h2>
+                <span>All student requests</span>
+                </div>
+            </div>
+            <div class="stat-card facilities-stat">
+                <div class="stat-icon">▤</div>
+                <div>
+                <p>Total Facilities</p>
+                <h2>{{ totalFacilities }}</h2>
+                <span>Campus facilities</span>
+                </div>
+            </div>
+        </section>
+        <section class="quick-actions">
+            <div class="section-heading">
+                <h2>Quick Actions</h2>
+                <p>Manage your campus services quickly.</p>
+            </div>
+            <div class="actions-grid">
+                <a routerLink="/admin/bookings" class="action-card">
+                <span class="action-icon">▣</span>
+                <div>
+                    <h3>Manage Bookings</h3>
+                    <p>Review and manage facility bookings.</p>
+                </div>
+                <span class="action-arrow">→</span>
+                </a>
+                <a routerLink="/admin/service-requests" class="action-card">
+                <span class="action-icon">☷</span>
+                <div>
+                    <h3>Manage Requests</h3>
+                    <p>Review student service requests.</p>
+                </div>
+                <span class="action-arrow">→</span>
+                </a>
+                <a routerLink="/admin/facilities" class="action-card">
+                <span class="action-icon">▤</span>
+                <div>
+                    <h3>Manage Facilities</h3>
+                    <p>Add and update campus facilities.</p>
+                </div>
+                <span class="action-arrow">→</span>
+                </a>
+            </div>
+        </section>
+        <section class="recent-section">
+            <div class="section-heading">
+                <h2>Recent Bookings</h2>
+                <a routerLink="/admin/bookings">View All →</a>
+            </div>
+            <div class="recent-placeholder">
+                <p>Recent bookings will appear here.</p>
+            </div>
+        </section>
+    </main>
+</div>

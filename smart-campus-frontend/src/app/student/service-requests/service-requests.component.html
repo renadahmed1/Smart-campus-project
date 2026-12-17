@@ -1,0 +1,111 @@
+<div class="service-requests-container">
+    <div class="page-header">
+            <div>
+                <h1>Service Requests</h1>
+                <p>Submit and track your university service requests.</p>
+            </div>
+            <div class="header-actions">
+            <button class="new-request-button" (click)="toggleRequestForm()">
+                {{ showRequestForm ? 'Close Form' : '+ New Request' }}
+            </button>
+            <a routerLink="/student/dashboard" class="back-button">
+                ← Dashboard
+            </a>
+            </div>
+            </div>
+            <div class="action-message" *ngIf="actionMessage">     
+                {{ actionMessage }}   
+            </div>
+            <div class="error-message" *ngIf="errorMessage">     
+                {{ errorMessage }}   
+            </div>
+            <div class="request-form" *ngIf="showRequestForm">
+                <h2>Submit a New Request</h2>
+                <form (ngSubmit)="createServiceRequest()" #requestForm="ngForm">
+                    <div class="form-group">
+                        <label for="serviceType">Service Type</label>
+                        <select
+                        id="serviceType"
+                        name="serviceTypeId"
+                        [(ngModel)]="newRequest.serviceTypeId"
+                        required>
+                        <option [ngValue]="null" disabled>
+                            Select a service
+                        </option>
+                        <option
+                            *ngFor="let service of serviceTypes"
+                            [ngValue]="service.id">
+                            {{ service.name }}
+                        </option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="description">Description</label>
+                        <textarea
+                        id="description"
+                        name="description"
+                        [(ngModel)]="newRequest.description"
+                        placeholder="Describe your request..."
+                        rows="5"
+                        maxlength="2000"
+                        required>
+                        </textarea>
+                        <small>Maximum 2000 characters.</small>
+                    </div>
+                    <button
+                        type="submit"
+                        class="submit-request-button"
+                        [disabled]="requestForm.invalid || isSubmitting">
+                        {{ isSubmitting ? 'Submitting...' : 'Submit Request' }}
+                    </button>
+                    </form>
+                </div>
+            <div class="loading-message" *ngIf="isLoading">
+                Loading your service requests... 
+            </div>
+            <div class="empty-state" *ngIf="!isLoading && serviceRequests.length === 0">
+            <h2>No Service Requests Yet</h2>
+            <p>You haven't submitted any service requests.</p>
+            <button class="empty-action-button" (click)="toggleRequestForm()">
+                Submit Your First Request
+            </button>
+            </div>
+            <div class="requests-list" *ngIf="!isLoading && serviceRequests.length > 0">
+            <div class="request-card" *ngFor="let request of serviceRequests">
+            <div class="request-header">
+                <div>
+                    <h2>{{ request.serviceTypeName }}</h2>
+                    <span class="request-id">Request #{{ request.id }}</span>
+                </div>
+                <span
+                class="status-badge"
+                [ngClass]="request.status.toLowerCase()">
+                {{ request.status.replace('_', ' ') }}
+                </span>
+            </div>
+            <div class="request-details">
+                <p>
+                    <strong>Description:</strong>
+                    {{ request.description }}
+                </p>
+                <p>
+                    <strong>Submitted:</strong>
+                    {{ request.createdAt | date:'medium' }}
+                </p>
+                <p *ngIf="request.reviewedByName">
+                    <strong>Reviewed By:</strong>
+                    {{ request.reviewedByName }}
+                </p>
+            </div>
+            <div class="request-actions" *ngIf="request.status === 'PENDING'">
+                <button
+                class="cancel-request-button"
+                (click)="cancelServiceRequest(request.id)"
+                [disabled]="cancellingRequestId === request.id">
+
+                {{ cancellingRequestId === request.id ? 'Cancelling...' : 'Cancel Request' }}
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
